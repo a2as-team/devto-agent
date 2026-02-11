@@ -1,0 +1,294 @@
+manifest:
+  version: "0.1.3"
+  schema: https://a2as.org/cert/schema
+  subject:
+    name: heetvekariya/devto-agent
+    source: https://github.com/heetvekariya/devto-agent
+    branch: main
+    commit: "3b3f3e32"
+    scope: [a2a_servers/agents/adk_agent.py, a2a_servers/agents/utils/remote_agent_connection.py, a2a_servers/common/client/__init__.py,
+      a2a_servers/common/types.py, connector/tools/devto_tools.py]
+  issued:
+    by: A2AS.org
+    at: '2026-02-11T16:41:24Z'
+    url: https://a2as.org/certified/agents/heetvekariya/devto-agent
+  signatures:
+    digest: sha256:HUOoQtQJVSP_HUH-Pw7I7EvAUXzGnGXTJXx3RWqLGjY
+    key: ed25519:p_0QWGBffmbPu5yQn8IF82BYVBVSvxTcgvBLoIjIpEw
+    sig: ed25519:BRxceq5OR70hBBzB4DSAsG05khfETpaPArvOPHfnGWksT0hT2wcQjVke0pfrlMhKDyWAa5TukKIHqr2VOFjyAw
+
+agents:
+  agent._build_agent:
+    type: factory
+    models: [model]
+    tools: [tools]
+    params:
+      name: name
+      description: This agent orchestrates the decomposition of the user request into tasks that can be performed by the child
+        agents.
+      instruction: instructions
+      function: _build_agent
+
+models:
+  model:
+    type: literal
+    agents: [agent._build_agent]
+
+tools:
+  tools:
+    type: function
+    agents: [agent._build_agent]
+    params:
+      dynamic: "True"
+
+mcp:
+  tools:
+    type: process
+    agents: [agent._build_agent]
+    params:
+      class: MCPToolset
+      method: from_server
+
+imports:
+  A2ACardResolver: card_resolver.A2ACardResolver
+  A2AClient: client.A2AClient
+  A2AClientHTTPError: a2a_servers.common.types.A2AClientHTTPError
+  A2AClientJSONError: a2a_servers.common.types.A2AClientJSONError
+  A2AServer: a2a_servers.common.server.server.A2AServer
+  ADKAgent: a2a_servers.agents.adk_agent.ADKAgent
+  AgentCard: a2a_servers.common.types.AgentCard
+  AgentSkill: a2a_servers.common.types.AgentSkill
+  Annotated: typing.Annotated
+  Any: typing.Any
+  asyncio: asyncio
+  AsyncIterable: typing.AsyncIterable
+  base64: base64
+  BaseModel: pydantic.BaseModel
+  Callable: typing.Callable
+  CallbackContext: google.adk.agents.callback_context.CallbackContext
+  CancelTaskRequest: a2a_servers.common.types.CancelTaskRequest
+  CancelTaskResponse: a2a_servers.common.types.CancelTaskResponse
+  colored: termcolor.colored
+  ConfigDict: pydantic.ConfigDict
+  connect_sse: httpx_sse.connect_sse
+  DataPart: a2a_servers.common.types.DataPart
+  datetime: datetime.datetime
+  Dict: typing.Dict
+  dotenv: dotenv
+  Enum: enum.Enum
+  Field: pydantic.Field
+  field_serializer: pydantic.field_serializer
+  generate_agent_card: a2a_servers.agent_server.utils.generate_agent_card
+  generate_agent_task_manager: a2a_servers.agent_server.utils.generate_agent_task_manager
+  get_devto_tools: connector.tools.devto_tools.get_devto_tools
+  GetTaskPushNotificationRequest: a2a_servers.common.types.GetTaskPushNotificationRequest
+  GetTaskPushNotificationResponse: a2a_servers.common.types.GetTaskPushNotificationResponse
+  GetTaskRequest: a2a_servers.common.types.GetTaskRequest
+  GetTaskResponse: a2a_servers.common.types.GetTaskResponse
+  httpx: httpx
+  InMemoryArtifactService: google.adk.artifacts.InMemoryArtifactService
+  InMemoryMemoryService: google.adk.memory.in_memory_memory_service.InMemoryMemoryService
+  InMemorySessionService: google.adk.sessions.InMemorySessionService
+  json: json
+  JSONRPCRequest: a2a_servers.common.types.JSONRPCRequest
+  List: typing.List
+  Literal: typing.Literal
+  LlmAgent: google.adk.agents.llm_agent.LlmAgent
+  MCPToolset: google.adk.tools.mcp_tool.MCPToolset
+  Message: a2a_servers.common.types.Message
+  model_validator: pydantic.model_validator
+  Optional: typing.Optional
+  os: os
+  Part: a2a_servers.common.types.Part
+  re: re
+  ReadonlyContext: google.adk.agents.readonly_context.ReadonlyContext
+  RemoteAgentConnections: a2a_servers.agents.utils.remote_agent_connection.RemoteAgentConnections
+  Runner: google.adk.runners.Runner
+  Self: typing_extensions.Self
+  SendTaskRequest: a2a_servers.common.types.SendTaskRequest
+  SendTaskResponse: a2a_servers.common.types.SendTaskResponse
+  SendTaskStreamingRequest: a2a_servers.common.types.SendTaskStreamingRequest
+  SendTaskStreamingResponse: a2a_servers.common.types.SendTaskStreamingResponse
+  SetTaskPushNotificationRequest: a2a_servers.common.types.SetTaskPushNotificationRequest
+  SetTaskPushNotificationResponse: a2a_servers.common.types.SetTaskPushNotificationResponse
+  SseServerParams: google.adk.tools.mcp_tool.mcp_toolset.SseServerParams
+  sys: sys
+  Task: a2a_servers.common.types.Task
+  TaskArtifactUpdateEvent: a2a_servers.common.types.TaskArtifactUpdateEvent
+  TaskSendParams: a2a_servers.common.types.TaskSendParams
+  TaskState: a2a_servers.common.types.TaskState
+  TaskStatus: a2a_servers.common.types.TaskStatus
+  TaskStatusUpdateEvent: a2a_servers.common.types.TaskStatusUpdateEvent
+  TaskUpdateCallback: a2a_servers.agents.utils.remote_agent_connection.TaskUpdateCallback
+  TextPart: a2a_servers.common.types.TextPart
+  ToolContext: google.adk.tools.ToolContext
+  TypeAdapter: pydantic.TypeAdapter
+  types: google.genai.types
+  Union: typing.Union
+  uuid: uuid
+  uuid4: uuid.uuid4
+
+functions:
+  __init__:
+    type: sync
+    module: a2a_servers.common.client.client
+    args: [self, agent_card, url]
+  _build_agent:
+    type: sync
+    module: a2a_servers.agents.adk_agent
+    args: [model, name, description, instructions, tools]
+    params:
+      returns: LlmAgent
+  _send_request:
+    type: async
+    module: a2a_servers.common.client.client
+    args: [self, request]
+    params:
+      returns: dict
+  before_model_callback:
+    type: sync
+    module: a2a_servers.agents.adk_agent
+    args: [self, callback_context, llm_request]
+  cancel_task:
+    type: async
+    module: a2a_servers.common.client.client
+    args: [self, payload]
+    params:
+      returns: CancelTaskResponse
+  check_content:
+    type: sync
+    module: a2a_servers.common.types
+    args: [self]
+    params:
+      returns: Self
+  check_state:
+    type: sync
+    module: a2a_servers.agents.adk_agent
+    args: [self, context]
+  convert_part:
+    type: sync
+    module: a2a_servers.agents.adk_agent
+    args: [part, tool_context]
+  convert_parts:
+    type: sync
+    module: a2a_servers.agents.adk_agent
+    args: [parts, tool_context]
+  get_agent:
+    type: sync
+    module: a2a_servers.agents.utils.remote_agent_connection
+    args: [self]
+    params:
+      returns: AgentCard
+  get_agent_card:
+    type: sync
+    module: a2a_servers.common.client.card_resolver
+    args: [self]
+    params:
+      returns: AgentCard
+  get_devto_tools:
+    type: async
+    module: connector.tools.devto_tools
+    params:
+      returns: tuple
+  get_task:
+    type: async
+    module: a2a_servers.common.client.client
+    args: [self, payload]
+    params:
+      returns: GetTaskResponse
+  get_task_callback:
+    type: async
+    module: a2a_servers.common.client.client
+    args: [self, payload]
+    params:
+      returns: GetTaskPushNotificationResponse
+  invoke:
+    type: async
+    module: a2a_servers.agents.adk_agent
+    args: [self, query, session_id]
+    params:
+      returns: str
+  list_remote_agents:
+    type: sync
+    module: a2a_servers.agents.adk_agent
+    args: [self]
+  merge_metadata:
+    type: sync
+    module: a2a_servers.agents.utils.remote_agent_connection
+    args: [target, source]
+  register_agent_card:
+    type: sync
+    module: a2a_servers.agents.adk_agent
+    args: [self, card]
+  root_instruction:
+    type: sync
+    module: a2a_servers.agents.adk_agent
+    args: [self]
+    params:
+      returns: str
+  run_agent:
+    type: async
+    module: a2a_servers.agent_server.host_agent
+  send_task:
+    type: async
+    module: a2a_servers.common.client.client
+    args: [self, payload]
+    params:
+      returns: SendTaskResponse
+  send_task_streaming:
+    type: async
+    module: a2a_servers.common.client.client
+    args: [self, payload]
+    params:
+      returns: AsyncIterable[SendTaskStreamingResponse]
+  serialize_dt:
+    type: sync
+    module: a2a_servers.common.types
+    args: [self, dt, _info]
+  set_task_callback:
+    type: async
+    module: a2a_servers.common.client.client
+    args: [self, payload]
+    params:
+      returns: SetTaskPushNotificationResponse
+  stream:
+    type: async
+    module: a2a_servers.agents.adk_agent
+    args: [self, query, session_id]
+    params:
+      returns: AsyncIterable[Dict]
+
+files:
+  "..":
+    type: pattern
+    actions: [read]
+    params:
+      caller: [os.path.join]
+      pattern: [os.path.dirname(), "..", ".."]
+  ../../../..:
+    type: pattern
+    actions: [read]
+    params:
+      caller: [os.path.join]
+      pattern: [os.path.dirname(), ../../../..]
+
+networks:
+  AGENT_URL:
+    type: api
+    actions: [GET]
+    protocols: [http]
+    ports: ["80"]
+    params:
+      pattern: http://{HOST}:{PORT}/
+      caller: [run_agent]
+      dynamic: "True"
+      variable: AGENT_URL
+  localhost:
+    type: api
+    actions: [GET]
+    urls: [/sse/]
+    protocols: [http]
+    ports: ["8000"]
+    params:
+      caller: [get_devto_tools]
+      links: [url]
